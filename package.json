@@ -1,0 +1,8 @@
+{
+  "name": "houkago-board",
+  "version": "1.0.0",
+  "private": true,
+  "description": "高校生の小さな挑戦を応援する静的掲示板デモ",
+  "scripts": { "start": "node server.cjs", "check": "node --check server.cjs && node --check public/app.js" },
+  "engines": { "node": ">=22" }
+}

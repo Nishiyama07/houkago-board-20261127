@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="勉強も、好きなことも、はじめの一歩から。高校生の小さな挑戦を応援する掲示板 HOUKAGO。">
+  <meta name="theme-color" content="#174b43">
+  <title>HOUKAGO | 放課後、ちょっとやってみる。</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#board">掲示板へ移動</a>
+<header class="header">
+  <a href="./" class="brand" aria-label="HOUKAGO ホーム"><span class="brand-icon">h<span>＊</span></span><span>HOUKAGO<small>高校生の、やってみたいが集まる場所。</small></span></a>
+  <nav aria-label="メインナビゲーション"><a href="#board" class="nav-active">みんなの掲示板</a><button type="button" data-open="guide">この場所について</button></nav>
+  <button class="button primary header-post" type="button" data-open="compose"><span aria-hidden="true">＋</span> 投稿する</button>
+</header>
+<main class="layout">
+  <aside class="sidebar">
+    <p class="sidebar-label">YOUR AFTER SCHOOL</p>
+    <h2>今日の放課後、<br>何する？</h2>
+    <div id="categories" class="categories" aria-label="カテゴリ"></div>
+    <div class="sidebar-bottom"><span class="small-spark">✳</span><p>得意じゃなくても、<br>話してみていい。</p><button type="button" data-open="rules">安心して使うために <span aria-hidden="true">＋</span></button></div>
+  </aside>
+  <div class="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span></span> SMALL STEPS, GOOD COMPANY.</p><h1 id="hero-title">放課後、<br>ちょっと<span class="handline">やってみる。</span></h1><p>わからないも、やってみたいも。<br>ここなら、だれかの一歩とつながれる。</p><a href="#board" class="button hero-button">みんなの一歩をのぞく</a></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit"></div><span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✧</span><div class="note note-back"><span>MY NEXT STEP</span><strong>好きなことを<br>もう一歩。</strong><i>✦</i></div><div class="note note-front"><span>TODAY'S LITTLE CHALLENGE</span><strong>15分だけ、<br>やってみよう。</strong><div class="note-check">✓ <span>ひとりより、みんなで。</span></div></div><span class="art-sticker">YOU GOT THIS!</span></div>
+    </section>
+    <div class="demo-notice"><span class="demo-badge">体験版</span><p>投稿・返信・応援はこのブラウザーに保存されます。他の人とは共有されません。</p></div>
+    <section id="board" class="board" aria-labelledby="board-title">
+      <div class="section-top"><div><p class="eyebrow dark">THE COMMUNITY BOARD</p><h2 id="board-title">みんなの掲示板 <span id="post-count"></span></h2></div><label class="search"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="1.8"/></svg><input type="search" id="search" placeholder="気になることを検索" aria-label="投稿を検索" maxlength="100"></label></div>
+      <div class="board-toolbar"><div class="view-tabs" aria-label="表示範囲"><button type="button" id="all-posts" class="active" aria-pressed="true">すべての一歩</button><button type="button" id="saved-posts" aria-pressed="false">保存した投稿</button></div><label class="sort-label">並び順 <select id="sort"><option value="new">新しい順</option><option value="cheer">応援が多い順</option><option value="short">短い一歩順</option></select></label></div>
+      <div class="active-filter" id="active-filter"></div><div class="post-grid" id="posts"></div>
+      <div class="empty" id="empty" hidden><span>☁</span><h3>まだ、一歩が見つかりません。</h3><p>検索やカテゴリを変えてみよう。</p><button class="button secondary" type="button" id="reset-filters">すべての投稿を見る</button></div>
+    </section>
+    <section class="closing"><span aria-hidden="true">✳</span><div><h2>「やってみたい」が、はじまり。</h2><p>大きな目標じゃなくていい。今日の小さな一歩を、ここから。</p></div><button class="button secondary" type="button" data-open="compose">自分の一歩を書く</button></section>
+    <footer><a class="footer-brand" href="./">HOUKAGO<span>放課後を、少しだけおもしろく。</span></a><button type="button" data-open="rules">利用ルール</button><small>授業課題用プロトタイプ · 2026</small></footer>
+  </div>
+</main>
+<dialog id="compose" aria-labelledby="compose-title"><form id="post-form"><div class="dialog-heading"><div><p class="eyebrow dark">YOUR LITTLE STEP</p><h2 id="compose-title">今日の一歩を、書いてみよう。</h2></div><button class="close" type="button" data-close aria-label="閉じる">×</button></div><p class="form-note">名前や学校名、連絡先は書かずに、気軽に。</p><label>ニックネーム<input name="nickname" maxlength="16" placeholder="例：まめ（省略すると「ななし」）"></label><div class="form-row"><label>カテゴリ<select name="category"><option>勉強・進路</option><option>部活・趣味</option><option>学校生活</option><option>やってみたい</option></select></label><label>一歩にかかる時間<select name="minutes"><option value="5">5分</option><option value="15" selected>15分</option><option value="30">30分</option><option value="60">60分</option></select></label></div><label>タイトル <span>必須 · 50文字まで</span><input name="title" required maxlength="50" placeholder="例：苦手な英単語、15分だけ一緒にやらない？"></label><label>話したいこと <span>必須 · 500文字まで</span><textarea name="body" required maxlength="500" rows="4" placeholder="今の気持ちや、やってみたいことを書いてみよう。"></textarea></label><label>今日の小さな一歩 <span>必須 · 60文字まで</span><input name="step" required maxlength="60" placeholder="例：まずは英単語を5個だけ覚える"></label><label class="check-label"><input type="checkbox" name="agree" required><span>個人情報や誰かを傷つける内容を含んでいません。</span></label><p class="form-note">体験版の投稿です。このブラウザーだけに保存されます。</p><button class="button primary submit" type="submit">この一歩を投稿する</button></form></dialog>
+<dialog id="detail" aria-labelledby="detail-title"><div id="detail-content"></div></dialog>
+<dialog id="guide" aria-labelledby="guide-title"><div class="dialog-heading"><h2 id="guide-title">放課後の「一歩」を応援し合おう。</h2><button class="close" type="button" data-close aria-label="閉じる">×</button></div><p>HOUKAGOは、勉強・部活・進路の「やってみたい」を共有する高校生向けの掲示板です。</p><ol class="guide-steps"><li><strong>気になる一歩を見つける</strong><p>カテゴリや、5〜60分の所要時間から探せます。</p></li><li><strong>「応援」で背中を押す</strong><p>順位を競うより、お互いの挑戦を認め合おう。</p></li><li><strong>自分の一歩を書いてみる</strong><p>何をしたいかと、今日できる小さな行動をセットで。</p></li></ol><p class="notice-box">このサイトは静的サイトの体験版です。投稿・返信・応援・保存・非表示は、このブラウザーだけで有効です。表示例の人物・投稿は架空です。</p></dialog>
+<dialog id="rules" aria-labelledby="rules-title"><div class="dialog-heading"><h2 id="rules-title">安心して使うために</h2><button class="close" type="button" data-close aria-label="閉じる">×</button></div><ul class="rules-list"><li>本名、学校名、住所、連絡先、SNSのIDを書かない。</li><li>誰かを傷つける言葉や、うわさ話を書かない。</li><li>知らない人との待ち合わせや、外部への勧誘をしない。</li><li>困る投稿は「この端末で非表示」にできます。</li><li>本当に困ったときは、先生や保護者など信頼できる大人に相談しよう。</li></ul><p class="notice-box">体験版には管理者への通報や監視の仕組みはありません。非表示はこの端末だけに反映されます。ブラウザーのサイトデータを消すと投稿なども消えます。個人情報・大切な記録を保存しないでください。</p></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
