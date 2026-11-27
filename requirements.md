@@ -69,7 +69,7 @@
 | 非表示 | 詳細から投稿をこのブラウザーの一覧で非表示にする。管理者への通報とは区別する | 静的体験版 |
 | 保存上限 | ブラウザー内の投稿レコードは100件まで（返信を書いた初期投稿のコピーも含む）、返信は1投稿100件まで | 静的体験版 |
 | データ保持 | 再読み込み後もlocalStorageの内容を表示する。サイトデータを消すと初期状態に戻る | 静的体験版 |
-| 静的公開 | HTML・CSS・JavaScriptをAzure App ServiceのLinux／Node.js環境で配信する。Node.jsサーバーはファイル配信のみを行う | 必須2：公開環境の設定が必要 |
+| 静的公開 | HTML・CSS・JavaScriptをAzure App ServiceのLinux／Node.js環境で配信する。Node.jsサーバーはファイル配信のみを行う | 必須2：App Serviceに公開済み |
 | GitHub自動公開 | Publicリポジトリのmain更新でGitHub ActionsからApp Serviceに配信する。OIDC用の設定例を用意する | 発展4：Azure接続設定後に利用 |
 
 ### データと構成
@@ -105,16 +105,23 @@
 | 課題の項目 | 今回の範囲 |
 | --- | --- |
 | 1. 要件定義 | 本ファイルを作成 |
-| 2. 静的サイトをApp Serviceで公開 | 静的サイトを実装。Azure作成・デプロイ後にURLで検証する |
+| 2. 静的サイトをApp Serviceで公開 | App ServiceへZIPデプロイ済み。HTTPSでHTTP 200とサイトのHTMLを確認 |
 | 3. Blob Storageから画像表示 | 対象外。装飾はCSSと同梱SVGを使用 |
 | 4. GitHub pushによる自動公開 | OIDCワークフローを同梱。Azureとの認証設定後に検証する |
 | 5. Flask掲示板 | 対象外 |
 | 6. Table Storage保存 | 対象外 |
 | 7. 画像投稿 | 対象外 |
 
+### 公開・検証結果
+
+- 公開先：Azure App Service / East Asia / Linux / Node.js 24 / Basic B1（有料プラン）。
+- 配信方法：Azure PortalからZIPを手動デプロイ。起動コマンドは node server.cjs。
+- GitHub自動公開：ワークフローの準備のみ。Azure認証の接続は未設定。
+- 検証：HTTPSでHTTP 200とHOUKAGOのHTMLを確認。ローカルDOMテスト13件が成功。
+
 ## 4. 提出情報
 
-- サイトのURL：未公開（デプロイ成功後に記入）
+- サイトのURL：https://houkago-nishiyama-20261127-c4exh2anbdamdqah.eastasia-01.azurewebsites.net/
 - GitHubリポジトリのURL：https://github.com/Nishiyama07/houkago-board-20261127
 - 提出物：`requirements.md`、公開済みサイトURL、Public GitHubリポジトリURL。
 - 提出前に名前欄を本人が記入し、公開サイトが開けることを確認する。

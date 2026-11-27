@@ -68,7 +68,7 @@ ZIP直下は `public/`、`server.cjs`、`package.json` です。フォルダー�
 リポジトリは **Public** にします。公開するのはこのプロジェクトのソースだけです。`.env`、発行プロファイル、SASトークン、接続文字列、秘密鍵を入れないでください。
 
 1. Azure PortalのApp Service → デプロイセンターでGitHubと対象リポジトリの`main`を選びます。OIDCによるユーザー割り当てIDの方式を使用します。必要な権限がなければ管理者に依頼します。
-2. 同梱ワークフローを使う場合、GitHubの`production`環境に以下のVariablesを設定し、Azure側のフェデレーションのsubjectを `repo:所有者/リポジトリ名:environment:production` と一致させます。
+2. 同梱ワークフローを使う場合、GitHubの Settings → Secrets and variables → Actions → Variables に、以下を **Repository variables** として設定します。さらにGitHubの`production`環境を作成し、Azure側のフェデレーションのsubjectを `repo:所有者/リポジトリ名:environment:production` と一致させます。ジョブ開始前の条件判定で使うため、以下の値をEnvironment variablesだけに設定しないでください。
    - `AZURE_WEBAPP_NAME`
    - `AZURE_CLIENT_ID`
    - `AZURE_TENANT_ID`
